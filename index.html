@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Onlayn Kun Tartibi Jurnali</title>
+  <style>
+    :root {
+      --primary: #1a73e8;
+      --primary-dark: #1557b0;
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --border: #dce1e7;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --green-bg: #dcfce7;
+      --green-text: #166534;
+      --blue-bg: #dbeafe;
+      --blue-text: #1e40af;
+      --yellow-bg: #fef3c7;
+      --yellow-text: #92400e;
+      --red-bg: #fee2e2;
+      --red-text: #991b1b;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 16px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    }
+
+    h1, h2, h3 {
+      margin-top: 0;
+    }
+
+    .auth-box {
+      max-width: 420px;
+      margin: 40px auto;
+    }
+
+    .field {
+      margin-bottom: 12px;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    input, select, button {
+      font: inherit;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="password"],
+    select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #fff;
+      color: var(--text);
+    }
+
+    .password-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .password-wrap input {
+      padding-right: 42px;
+    }
+
+    .eye-btn {
+      position: absolute;
+      right: 8px;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      font-size: 18px;
+      padding: 4px 6px;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-weight: 600;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      width: 100%;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-secondary {
+      background: #e5e7eb;
+      color: var(--text);
+    }
+
+    .btn-danger {
+      background: var(--red-bg);
+      color: var(--red-text);
+      padding: 6px 10px;
+      font-size: 13px;
+    }
+
+    .error-msg {
+      background: var(--red-bg);
+      color: var(--red-text);
+      border: 1px solid #fca5a5;
+      padding: 10px 12px;
+      border-radius: 8px;
+      margin-bottom: 12px;
+      font-size: 14px;
+      display: none;
+    }
+
+    .uid-banner {
+      background: var(--yellow-bg);
+      color: var(--yellow-text);
+      border: 1px solid #fde047;
+      padding: 10px 12px;
+      border-radius: 8px;
+      margin-bottom: 14px;
+      font-size: 13px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .stat-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+    }
+
+    .stat-label {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .stat-value {
+      font-size: 24px;
+      font-weight: 700;
+      margin-top: 4px;
+    }
+
+    .task-form {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .task-form input {
+      flex: 1 1 220px;
+    }
+
+    .task-form button {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 680px;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 8px;
+      text-align: center;
+    }
+
+    th:nth-child(2), td:nth-child(2) {
+      text-align: left;
+    }
+
+    th {
+      background: #f9fafb;
+      font-size: 13px;
+    }
+
+    .mark-btn {
+      width: 38px;
+      height: 34px;
+      border-radius: 6px;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      background: #fff;
+    }
+
+    .mark-plus, .mark-5 { background: var(--green-bg); color: var(--green-text); border-color: #86efac; }
+    .mark-4 { background: var(--blue-bg); color: var(--blue-text); border-color: #93c5fd; }
+    .mark-warn { background: var(--yellow-bg); color: var(--yellow-text); border-color: #fde047; }
+    .mark-minus { background: var(--red-bg); color: var(--red-text); border-color: #fca5a5; }
+
+    .switch-link {
+      color: var(--primary);
+      background: none;
+      padding: 0;
+      font-weight: 600;
+      text-decoration: underline;
+    }
+
+    .muted {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <!-- KIRISH / RO'YXATDAN O'TISH -->
+  <div id="authSection" class="container">
+    <div class="card auth-box">
+      <h2 id="authTitle">Ro'yxatdan o'tish</h2>
+      <p id="authSubtitle" class="muted">Yangi shaxsiy jurnal yaratish</p>
+
+      <div id="authError" class="error-msg"></div>
+
+      <form id="authForm">
+        <div id="nameField" class="field">
+          <label for="displayName">Ismingiz yoki taxallusingiz</label>
+          <input id="displayName" type="text" placeholder="Masalan: Habibulloh" autocomplete="name" />
+        </div>
+
+        <div class="field">
+          <label for="emailInput">Email (Login)</label>
+          <input id="emailInput" type="email" placeholder="example@gmail.com" required autocomplete="email" />
+        </div>
+
+        <div class="field">
+          <label for="passwordInput">Parol (kamida 6 ta belgi)</label>
+          <div class="password-wrap">
+            <input id="passwordInput" type="password" placeholder="Parolni kiriting" minlength="6" required autocomplete="current-password" />
+            <button type="button" id="togglePasswordBtn" class="eye-btn" aria-label="Parolni ko'rsatish">👁️</button>
+          </div>
+        </div>
+
+        <button id="authSubmitBtn" type="submit" class="btn-primary">Ro'yxatdan o'tish</button>
+      </form>
+
+      <p class="muted" style="margin-top: 14px; text-align: center;">
+        <span id="switchText">Akkauntingiz bormi?</span>
+        <button type="button" id="switchModeBtn" class="switch-link">Tizimga kirish</button>
+      </p>
+    </div>
+  </div>
+
+  <!-- ASOSIY JURNAL -->
+  <div id="appSection" class="container hidden">
+    <div id="uidBanner" class="uid-banner hidden">
+      <span>Sizning UID raqamingiz: <strong id="myUidText"></strong> (Admin bo'lish uchun shu kodni <code>ADMIN_UID</code> ga qo'ying)</span>
+      <button type="button" id="copyUidBtn" class="btn-secondary" style="padding: 6px 10px; font-size: 12px;">UID ni nusxalash</button>
+    </div>
+
+    <div class="card topbar">
+      <div>
+        <h2 style="margin-bottom: 4px;">Kun Tartibi Jurnali</h2>
+        <div id="userInfo" class="muted"></div>
+      </div>
+      <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center;">
+        <select id="weekSelect" aria-label="Haftani tanlash" style="width: auto;">
+          <option value="2026-W51">2026 — 51-hafta</option>
+          <option value="2026-W52">2026 — 52-hafta</option>
+          <option value="2027-W01">2027 — 1-hafta</option>
+        </select>
+        <button type="button" id="logoutBtn" class="btn-secondary">Chiqish</button>
+      </div>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-box">
+        <div class="stat-label">Umumiy vazifalar foizi</div>
+        <div id="sharedPercent" class="stat-value">0%</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">Shaxsiy vazifalar foizi</div>
+        <div id="personalPercent" class="stat-value">0%</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">Jami haftalik foiz</div>
+        <div id="totalPercent" class="stat-value">0%</div>
+      </div>
+    </div>
+
+    <!-- UMUMIY VAZIFALAR (FAQAT ADMIN QO'SHA/O'CHIRA OLADI) -->
+    <div class="card">
+      <h3>Umumiy vazifalar (barcha uchun)</h3>
+      <form id="sharedTaskForm" class="task-form hidden">
+        <input id="sharedTaskInput" type="text" placeholder="Yangi umumiy vazifa (masalan: Uyqudan vaqtida turish)" required />
+        <button type="submit">Qo'shish</button>
+      </form>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 56px;">№</th>
+              <th>Vazifa</th>
+              <th>Du</th>
+              <th>Se</th>
+              <th>Cho</th>
+              <th>Pa</th>
+              <th>Ju</th>
+              <th>Sha</th>
+              <th>Ya</th>
+              <th id="sharedDelHeader" class="hidden" style="width: 70px;">O'chirish</th>
+            </tr>
+          </thead>
+          <tbody id="sharedTbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- SHAXSIY VAZIFALAR -->
+    <div class="card">
+      <h3>Shaxsiy vazifalar</h3>
+      <form id="personalTaskForm" class="task-form">
+        <input id="personalTaskInput" type="text" placeholder="Yangi shaxsiy vazifa (masalan: Mashq qilish)" required />
+        <button type="submit">Qo'shish</button>
+      </form>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 56px;">№</th>
+              <th>Vazifa</th>
+              <th>Du</th>
+              <th>Se</th>
+              <th>Cho</th>
+              <th>Pa</th>
+              <th>Ju</th>
+              <th>Sha</th>
+              <th>Ya</th>
+              <th style="width: 70px;">O'chirish</th>
+            </tr>
+          </thead>
+          <tbody id="personalTbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
+    import {
+      getAuth,
+      onAuthStateChanged,
+      createUserWithEmailAndPassword,
+      signInWithEmailAndPassword,
+      signOut,
+      updateProfile
+    } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-auth.js";
+    import {
+      getFirestore,
+      doc,
+      setDoc,
+      getDoc,
+      onSnapshot,
+      collection,
+      addDoc,
+      deleteDoc,
+      query,
+      orderBy,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-firestore.js";
+
+    // SIZNING FIREBASE KONFIGURATSIYANGIZ:
+    const firebaseConfig = {
+      apiKey: "AIzaSyAYaYlkzpSp4fRwQUze3Lp4FkA5dH9akmk",
+      authDomain: "kun-tartibi-app-5bc95.firebaseapp.com",
+      projectId: "kun-tartibi-app-5bc95",
+      storageBucket: "kun-tartibi-app-5bc95.firebasestorage.app",
+      messagingSenderId: "1074500968335",
+      appId: "1:1074500968335:web:eaf90f581ea8204ad375fa",
+      measurementId: "G-NM87RC2BX0"
+    };
+
+    // ADMIN UID (Ro'yxatdan o'tganingizdan keyin ekranda chiqqan UID ni shu qo'shtirnoq ichiga qo'yasiz):
+    const ADMIN_UID = "";
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    const DAYS = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"];
+    const MARKS = ["", "+", "5", "4", "!", "-"];
+    const SCORES = { "": null, "+": 1, "5": 1, "4": 0.8, "!": 0.5, "-": 0 };
+
+    let isRegisterMode = true;
+    let currentUser = null;
+    let currentWeek = "2026-W51";
+    let sharedTasks = [];
+    let personalTasks = [];
+    let marksData = {};
+
+    let unsubShared = null;
+    let unsubPersonal = null;
+    let unsubMarks = null;
+
+    const authSection = document.getElementById("authSection");
+    const appSection = document.getElementById("appSection");
+    const authTitle = document.getElementById("authTitle");
+    const authSubtitle = document.getElementById("authSubtitle");
+    const authError = document.getElementById("authError");
+    const authForm = document.getElementById("authForm");
+    const nameField = document.getElementById("nameField");
+    const displayNameInput = document.getElementById("displayName");
+    const emailInput = document.getElementById("emailInput");
+    const passwordInput = document.getElementById("passwordInput");
+    const togglePasswordBtn = document.getElementById("togglePasswordBtn");
+    const authSubmitBtn = document.getElementById("authSubmitBtn");
+    const switchText = document.getElementById("switchText");
+    const switchModeBtn = document.getElementById("switchModeBtn");
+
+    const uidBanner = document.getElementById("uidBanner");
+    const myUidText = document.getElementById("myUidText");
+    const copyUidBtn = document.getElementById("copyUidBtn");
+    const userInfo = document.getElementById("userInfo");
+    const weekSelect = document.getElementById("weekSelect");
+    const logoutBtn = document.getElementById("logoutBtn");
+    const sharedTaskForm = document.getElementById("sharedTaskForm");
+    const sharedTaskInput = document.getElementById("sharedTaskInput");
+    const sharedDelHeader = document.getElementById("sharedDelHeader");
+    const sharedTbody = document.getElementById("sharedTbody");
+    const personalTaskForm = document.getElementById("personalTaskForm");
+    const personalTaskInput = document.getElementById("personalTaskInput");
+    const personalTbody = document.getElementById("personalTbody");
+
+    function showError(msg) {
+      authError.textContent = msg;
+      authError.style.display = "block";
+    }
+
+    function clearError() {
+      authError.textContent = "";
+      authError.style.display = "none";
+    }
+
+    function friendlyAuthError(err) {
+      const code = err?.code || "";
+      if (code === "auth/email-already-in-use") return "Bu email allaqachon ro'yxatdan o'tgan. 'Tizimga kirish' ni bosing.";
+      if (code === "auth/invalid-email") return "Email manzili noto'g'ri kiritilgan.";
+      if (code === "auth/weak-password") return "Parol kamida 6 ta belgidan iborat bo'lishi kerak.";
+      if (code === "auth/operation-not-allowed") return "Firebase Console da Email/Password kirish usuli yoqilmagan.";
+      if (code === "auth/invalid-credential" || code === "auth/user-not-found" || code === "auth/wrong-password") {
+        return "Email yoki parol noto'g'ri (yoki ushbu email ro'yxatdan o'tmagan).";
+      }
+      return "Xatolik: " + (err?.message || "Noma'lum xato");
+    }
+
+    togglePasswordBtn.addEventListener("click", () => {
+      const hidden = passwordInput.type === "password";
+      passwordInput.type = hidden ? "text" : "password";
+      togglePasswordBtn.textContent = hidden ? "🙈" : "👁️";
+    });
+
+    copyUidBtn.addEventListener("click", async () => {
+      if (!currentUser) return;
+      await navigator.clipboard.writeText(currentUser.uid);
+      copyUidBtn.textContent = "Nusxalandi ✓";
+      setTimeout(() => { copyUidBtn.textContent = "UID ni nusxalash"; }, 2000);
+    });
+
+    switchModeBtn.addEventListener("click", () => {
+      clearError();
+      isRegisterMode = !isRegisterMode;
+      if (isRegisterMode) {
+        authTitle.textContent = "Ro'yxatdan o'tish";
+        authSubtitle.textContent = "Yangi shaxsiy jurnal yaratish";
+        nameField.classList.remove("hidden");
+        authSubmitBtn.textContent = "Ro'yxatdan o'tish";
+        switchText.textContent = "Akkauntingiz bormi?";
+        switchModeBtn.textContent = "Tizimga kirish";
+      } else {
+        authTitle.textContent = "Tizimga kirish";
+        authSubtitle.textContent = "Mavjud akkauntga kirish";
+        nameField.classList.add("hidden");
+        authSubmitBtn.textContent = "Kirish";
+        switchText.textContent = "Akkauntingiz yo'qmi?";
+        switchModeBtn.textContent = "Ro'yxatdan o'tish";
+      }
+    });
+
+    authForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      clearError();
+
+      const email = emailInput.value.trim();
+      const password = passwordInput.value;
+      const name = displayNameInput.value.trim();
+
+      if (!email || !password) {
+        showError("Email va parolni kiriting.");
+        return;
+      }
+
+      authSubmitBtn.disabled = true;
+      try {
+        if (isRegisterMode) {
+          const cred = await createUserWithEmailAndPassword(auth, email, password);
+          if (name) {
+            await updateProfile(cred.user, { displayName: name });
+          }
+          await setDoc(doc(db, "users", cred.user.uid), {
+            displayName: name || email.split("@")[0],
+            email: cred.user.email,
+            createdAt: serverTimestamp()
+          }, { merge: true });
+        } else {
+          await signInWithEmailAndPassword(auth, email, password);
+        }
+      } catch (err) {
+        showError(friendlyAuthError(err));
+      } finally {
+        authSubmitBtn.disabled = false;
+      }
+    });
+
+    logoutBtn.addEventListener("click", async () => {
+      await signOut(auth);
+    });
+
+    weekSelect.addEventListener("change", () => {
+      currentWeek = weekSelect.value;
+      subscribeJournal();
+    });
+
+    sharedTaskForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!currentUser || currentUser.uid !== ADMIN_UID) return;
+      const title = sharedTaskInput.value.trim();
+      if (!title) return;
+      await addDoc(collection(db, "sharedTasks"), {
+        title,
+        order: sharedTasks.length + 1,
+        createdAt: serverTimestamp()
+      });
+      sharedTaskInput.value = "";
+    });
+
+    personalTaskForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!currentUser) return;
+      const title = personalTaskInput.value.trim();
+      if (!title) return;
+      await addDoc(collection(db, "users", currentUser.uid, "personalTasks"), {
+        title,
+        order: personalTasks.length + 1,
+        createdAt: serverTimestamp()
+      });
+      personalTaskInput.value = "";
+    });
+
+    function markClass(val) {
+      if (val === "+" || val === "5") return "mark-plus";
+      if (val === "4") return "mark-4";
+      if (val === "!") return "mark-warn";
+      if (val === "-") return "mark-minus";
+      return "";
+    }
+
+    function nextMark(current) {
+      const idx = MARKS.indexOf(current || "");
+      return MARKS[(idx + 1) % MARKS.length];
+    }
+
+    async function cycleMark(group, taskId, day) {
+      if (!currentUser) return;
+      const key = `${group}_${taskId}_${day}`;
+      const next = nextMark(marksData[key]);
+      const docRef = doc(db, "users", currentUser.uid, "marks", currentWeek);
+      await setDoc(docRef, { [key]: next }, { merge: true });
+    }
+
+    function calcGroupPercent(tasks, group) {
+      let totalCells = 0;
+      let earned = 0;
+      tasks.forEach((t) => {
+        DAYS.forEach((d) => {
+          const val = marksData[`${group}_${t.id}_${d}`] || "";
+          if (val !== "") {
+            totalCells += 1;
+            earned += SCORES[val] ?? 0;
+          }
+        });
+      });
+      return { totalCells, earned, pct: totalCells ? Math.round((earned / totalCells) * 100) : 0 };
+    }
+
+    function updateStats() {
+      const s = calcGroupPercent(sharedTasks, "shared");
+      const p = calcGroupPercent(personalTasks, "personal");
+      const allCells = s.totalCells + p.totalCells;
+      const allEarned = s.earned + p.earned;
+      const totalPct = allCells ? Math.round((allEarned / allCells) * 100) : 0;
+
+      document.getElementById("sharedPercent").textContent = `${s.pct}%`;
+      document.getElementById("personalPercent").textContent = `${p.pct}%`;
+      document.getElementById("totalPercent").textContent = `${totalPct}%`;
+    }
+
+    function renderRows(tbody, tasks, group, canDelete) {
+      tbody.innerHTML = "";
+      if (!tasks.length) {
+        const colCount = canDelete ? 10 : 9;
+        tbody.innerHTML = `<tr><td colspan="${colCount}" class="muted">Hozircha vazifa yo'q</td></tr>`;
+        return;
+      }
+
+      tasks.forEach((task, index) => {
+        const tr = document.createElement("tr");
+
+        const tdNum = document.createElement("td");
+        tdNum.textContent = String(index + 1);
+        tr.appendChild(tdNum);
+
+        const tdTitle = document.createElement("td");
+        tdTitle.textContent = task.title;
+        tr.appendChild(tdTitle);
+
+        DAYS.forEach((day) => {
+          const td = document.createElement("td");
+          const btn = document.createElement("button");
+          const val = marksData[`${group}_${task.id}_${day}`] || "";
+          btn.type = "button";
+          btn.className = `mark-btn ${markClass(val)}`;
+          btn.textContent = val || "·";
+          btn.addEventListener("click", () => cycleMark(group, task.id, day));
+          td.appendChild(btn);
+          tr.appendChild(td);
+        });
+
+        if (canDelete) {
+          const tdDel = document.createElement("td");
+          const delBtn = document.createElement("button");
+          delBtn.type = "button";
+          delBtn.className = "btn-danger";
+          delBtn.textContent = "✕";
+          delBtn.addEventListener("click", async () => {
+            if (group === "shared") {
+              await deleteDoc(doc(db, "sharedTasks", task.id));
+            } else if (currentUser) {
+              await deleteDoc(doc(db, "users", currentUser.uid, "personalTasks", task.id));
+            }
+          });
+          tdDel.appendChild(delBtn);
+          tr.appendChild(tdDel);
+        }
+
+        tbody.appendChild(tr);
+      });
+    }
+
+    function renderAll() {
+      const isAdmin = Boolean(currentUser && currentUser.uid === ADMIN_UID);
+      sharedTaskForm.classList.toggle("hidden", !isAdmin);
+      sharedDelHeader.classList.toggle("hidden", !isAdmin);
+
+      renderRows(sharedTbody, sharedTasks, "shared", isAdmin);
+      renderRows(personalTbody, personalTasks, "personal", true);
+      updateStats();
+    }
+
+    function cleanupListeners() {
+      if (unsubShared) unsubShared();
+      if (unsubPersonal) unsubPersonal();
+      if (unsubMarks) unsubMarks();
+    }
+
+    function subscribeJournal() {
+      cleanupListeners();
+      if (!currentUser) return;
+
+      const qShared = query(collection(db, "sharedTasks"), orderBy("order", "asc"));
+      unsubShared = onSnapshot(qShared, (snap) => {
+        sharedTasks = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+        renderAll();
+      });
+
+      const qPersonal = query(collection(db, "users", currentUser.uid, "personalTasks"), orderBy("order", "asc"));
+      unsubPersonal = onSnapshot(qPersonal, (snap) => {
+        personalTasks = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+        renderAll();
+      });
+
+      const marksRef = doc(db, "users", currentUser.uid, "marks", currentWeek);
+      unsubMarks = onSnapshot(marksRef, async (snap) => {
+        if (!snap.exists()) {
+          await setDoc(marksRef, {}, { merge: true });
+          marksData = {};
+        } else {
+          marksData = snap.data() || {};
+        }
+        renderAll();
+      });
+    }
+
+    onAuthStateChanged(auth, async (user) => {
+      currentUser = user;
+      if (user) {
+        authSection.classList.add("hidden");
+        appSection.classList.remove("hidden");
+
+        if (!ADMIN_UID) {
+          uidBanner.classList.remove("hidden");
+          myUidText.textContent = user.uid;
+        } else {
+          uidBanner.classList.add("hidden");
+        }
+
+        let labelName = user.displayName;
+        if (!labelName) {
+          const uDoc = await getDoc(doc(db, "users", user.uid));
+          labelName = uDoc.exists() ? uDoc.data().displayName : "";
+        }
+        const roleTag = user.uid === ADMIN_UID ? " · Admin" : "";
+        userInfo.textContent = `${labelName || user.email} (${user.email})${roleTag}`;
+        subscribeJournal();
+      } else {
+        cleanupListeners();
+        sharedTasks = [];
+        personalTasks = [];
+        marksData = {};
+        uidBanner.classList.add("hidden");
+        appSection.classList.add("hidden");
+        authSection.classList.remove("hidden");
+      }
+    });
+  </script>
+</body>
+</html>
