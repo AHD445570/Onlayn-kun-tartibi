@@ -1,0 +1,1031 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Onlayn kun tartibi</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-2: #0b1220;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: #334155;
+      --accent: #38bdf8;
+      --accent-2: #22c55e;
+      --warn: #f59e0b;
+      --danger: #ef4444;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+    }
+    h1 {
+      font-size: 1.25rem;
+      margin: 0;
+    }
+    .sub {
+      color: var(--muted);
+      font-size: 0.875rem;
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      border-radius: 999px;
+      padding: 2px 10px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      margin-left: 6px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    .auth-box {
+      max-width: 420px;
+      margin: 32px auto;
+    }
+    .field {
+      margin-bottom: 12px;
+    }
+    label {
+      display: block;
+      font-size: 0.875rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    input, select, button {
+      font: inherit;
+    }
+    input[type="email"],
+    input[type="password"],
+    input[type="text"],
+    input[type="time"],
+    select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      color: var(--text);
+    }
+    input[type="time"] {
+      width: auto !important;
+      padding: 8px 10px !important;
+    }
+    .pass-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .pass-wrap input {
+      padding-right: 44px;
+    }
+    .eye-btn {
+      position: absolute;
+      right: 6px;
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      cursor: pointer;
+      padding: 6px;
+      font-size: 1rem;
+    }
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: 8px;
+      padding: 9px 14px;
+      font-weight: 600;
+      background: var(--accent);
+      color: #062033;
+    }
+    button.secondary {
+      background: #334155;
+      color: var(--text);
+    }
+    button.warn {
+      background: rgba(245, 158, 11, 0.2);
+      color: #fde68a;
+      border: 1px solid rgba(245, 158, 11, 0.45);
+    }
+    button.danger {
+      background: rgba(239, 68, 68, 0.18);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.4);
+    }
+    button.mini {
+      padding: 5px 9px;
+      font-size: 0.8rem;
+    }
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+    .days-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .day-btn {
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+    }
+    .day-btn.active {
+      background: var(--accent);
+      color: #062033;
+      border-color: var(--accent);
+    }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .stat {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .stat-label {
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+    .stat-val {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-top: 4px;
+    }
+    .alarm-banner {
+      background: rgba(34, 197, 94, 0.14);
+      border: 1px solid rgba(34, 197, 94, 0.45);
+      color: #bbf7d0;
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+      font-size: 0.9rem;
+    }
+    .snooze-box {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(34, 197, 94, 0.3);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      color: #fef08a;
+    }
+    .lang-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .lang-chip {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+    }
+    .task-list {
+      list-style: none;
+      padding: 0;
+      margin: 12px 0 0;
+    }
+    .task-item {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+    }
+    .task-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      flex: 1 1 260px;
+    }
+    .task-num {
+      font-weight: 700;
+      color: var(--accent);
+      min-width: 24px;
+    }
+    .task-note {
+      display: block;
+      color: var(--muted);
+      font-size: 0.82rem;
+      margin-top: 2px;
+    }
+    .time-pill {
+      display: inline-block;
+      background: rgba(245, 158, 11, 0.16);
+      color: #fcd34d;
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      border-radius: 6px;
+      padding: 1px 7px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      margin-left: 6px;
+    }
+    .grade-select {
+      width: auto !important;
+      padding: 6px 10px !important;
+    }
+    .lang-select {
+      width: auto !important;
+      min-width: 190px;
+      padding: 8px 12px !important;
+    }
+    .msg {
+      margin-top: 10px;
+      font-size: 0.875rem;
+      color: #fca5a5;
+    }
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Kirish / Ro'yxatdan o'tish -->
+    <div id="authSection" class="card auth-box">
+      <h2 style="margin-top:0;">Onlayn kun tartibi</h2>
+      <p class="sub">Kirish yoki yangi hisob ochish uchun ma'lumotlarni kiriting.</p>
+
+      <div class="field">
+        <label for="authName">Ism (ixtiyoriy, ro'yxatdan o'tishda)</label>
+        <input id="authName" type="text" placeholder="Masalan: Habibulloh" autocomplete="name" />
+      </div>
+
+      <div class="field">
+        <label for="authEmail">Email</label>
+        <input id="authEmail" type="email" placeholder="ism@example.com" autocomplete="email" />
+      </div>
+
+      <div class="field">
+        <label for="authPassword">Parol</label>
+        <div class="pass-wrap">
+          <input id="authPassword" type="password" placeholder="Kamida 6 belgi" autocomplete="current-password" />
+          <button type="button" class="eye-btn" id="togglePassBtn" title="Parolni ko'rsatish">👁️</button>
+        </div>
+      </div>
+
+      <div class="row" style="margin-top: 16px;">
+        <button type="button" id="loginBtn">Kirish</button>
+        <button type="button" id="registerBtn" class="secondary">Ro'yxatdan o'tish</button>
+      </div>
+      <div id="authMsg" class="msg"></div>
+    </div>
+
+    <!-- Asosiy jurnal -->
+    <div id="appSection" class="hidden">
+      <header>
+        <div>
+          <h1>
+            <span id="displayNameTitle">Kun tartibi jurnali</span>
+            <span id="roleBadge" class="badge hidden">Admin</span>
+          </h1>
+          <div id="userInfo" class="sub"></div>
+        </div>
+        <div class="row">
+          <button type="button" id="testSoundBtn" class="secondary">🔊 Ovozni sinash</button>
+          <button type="button" id="logoutBtn" class="secondary">Chiqish</button>
+        </div>
+      </header>
+
+      <!-- Foydalanuvchi ismi -->
+      <div class="card">
+        <div class="row">
+          <input id="profileNameInput" type="text" placeholder="Ismingizni kiriting..." style="flex:1 1 220px;" />
+          <button type="button" id="saveProfileNameBtn" class="secondary">Ismni saqlash</button>
+        </div>
+      </div>
+
+      <!-- Hafta kunlari navigatsiyasi -->
+      <div class="card">
+        <div class="row" style="justify-content:space-between; margin-bottom:10px;">
+          <strong id="activeDayLabel">Kun: Dushanba</strong>
+          <button type="button" id="todayBtn" class="secondary mini">Bugungi kun</button>
+        </div>
+        <div id="daysBar" class="days-bar"></div>
+      </div>
+
+      <!-- Ovozli eslatma va kechiktirish -->
+      <div class="alarm-banner">
+        <div class="row" style="justify-content:space-between;">
+          <div>
+            <strong>Ovozli eslatma:</strong> Vazifaga vaqt (`HH:MM`) qo'yilsa, o'sha vaqtda signal chalinadi.
+            <span id="soundStatus" class="sub" style="margin-left:6px;">(Ovoz faol)</span>
+          </div>
+          <button type="button" id="toggleAlarmBtn" class="secondary mini">Ovoz: Yoqilgan</button>
+        </div>
+        <div id="snoozeBox" class="snooze-box hidden">
+          <span id="snoozeText"></span>
+          <div class="row">
+            <button type="button" id="snooze5Btn" class="warn mini">⏰ 5 daqiqa kechiktir</button>
+            <button type="button" id="dismissAlarmBtn" class="secondary mini">Yopish</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Foiz ko'rsatkichlari -->
+      <div class="stats">
+        <div class="stat">
+          <div class="stat-label">Shared (Umumiy)</div>
+          <div id="sharedPct" class="stat-val">0%</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Personal (Shaxsiy)</div>
+          <div id="personalPct" class="stat-val">0%</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Total (Jami)</div>
+          <div id="totalPct" class="stat-val">0%</div>
+        </div>
+      </div>
+
+      <!-- Asosiy tillar ro'yxati va tezkor qo'shish -->
+      <div class="card">
+        <h3 style="margin-top:0;">O'zbek tili va 10 ta asosiy til</h3>
+        <div class="row">
+          <select id="languageSelect" class="lang-select"></select>
+          <input id="languageTime" type="time" title="Eslatma vaqti" />
+          <button type="button" id="addLanguageTaskBtn" class="secondary">Shaxsiy vazifaga qo'shish</button>
+        </div>
+        <div id="languageChips" class="lang-tags"></div>
+      </div>
+
+      <!-- Umumiy vazifalar (Admin qo'shadi / boshqaradi) -->
+      <div class="card">
+        <h3 style="margin-top:0;">Umumiy vazifalar (Shared)</h3>
+        <div id="adminAddBox" class="row hidden" style="margin-bottom:10px;">
+          <input id="sharedInput" type="text" placeholder="Yangi umumiy vazifa nomi..." style="flex:1 1 200px;" />
+          <input id="sharedNote" type="text" placeholder="Izoh (ixtiyoriy)..." style="flex:1 1 180px;" />
+          <input id="sharedTime" type="time" title="Eslatma vaqti" />
+          <button type="button" id="addSharedBtn">Qo'shish</button>
+        </div>
+        <ul id="sharedList" class="task-list"></ul>
+      </div>
+
+      <!-- Shaxsiy vazifalar (Har bir foydalanuvchi o'zi uchun) -->
+      <div class="card">
+        <h3 style="margin-top:0;">Shaxsiy vazifalar (Personal)</h3>
+        <div class="row" style="margin-bottom:10px;">
+          <input id="personalInput" type="text" placeholder="Yangi shaxsiy vazifa nomi..." style="flex:1 1 200px;" />
+          <input id="personalNote" type="text" placeholder="Izoh (ixtiyoriy)..." style="flex:1 1 180px;" />
+          <input id="personalTime" type="time" title="Eslatma vaqti" />
+          <button type="button" id="addPersonalBtn">Qo'shish</button>
+        </div>
+        <ul id="personalList" class="task-list"></ul>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getAuth,
+      onAuthStateChanged,
+      signInWithEmailAndPassword,
+      createUserWithEmailAndPassword,
+      signOut
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import {
+      getFirestore,
+      doc,
+      setDoc,
+      onSnapshot
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyAYaYlkzpSp4fRwQUze3Lp4FkA5dH9akmk",
+      authDomain: "kun-tartibi-app-5bc95.firebaseapp.com",
+      projectId: "kun-tartibi-app-5bc95",
+      storageBucket: "kun-tartibi-app-5bc95.appspot.com",
+      messagingSenderId: "1074500968335",
+      appId: "1:1074500968335:web:kun-tartibi-app-5bc95"
+    };
+
+    const ADMIN_UID = "5kclUsQeDfMDKI8ehNC6uAMMjEy1";
+
+    const DAYS = [
+      { key: "dushanba", label: "Dushanba", jsDay: 1 },
+      { key: "seshanba", label: "Seshanba", jsDay: 2 },
+      { key: "chorshanba", label: "Chorshanba", jsDay: 3 },
+      { key: "payshanba", label: "Payshanba", jsDay: 4 },
+      { key: "juma", label: "Juma", jsDay: 5 },
+      { key: "shanba", label: "Shanba", jsDay: 6 },
+      { key: "yakshanba", label: "Yakshanba", jsDay: 0 }
+    ];
+
+    const LANGUAGES = [
+      "O'zbek tili",
+      "Ingliz tili",
+      "Mandarin xitoy tili",
+      "Hind tili",
+      "Ispan tili",
+      "Arab tili",
+      "Fransuz tili",
+      "Bengal tili",
+      "Portugal tili",
+      "Rus tili",
+      "Urdu tili"
+    ];
+
+    const GRADES = ["+", "5", "4", "!", "-"];
+    const GRADE_SCORES = { "+": 1, "5": 1, "4": 0.8, "!": 0.4, "-": 0 };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    const authSection = document.getElementById("authSection");
+    const appSection = document.getElementById("appSection");
+    const authName = document.getElementById("authName");
+    const authEmail = document.getElementById("authEmail");
+    const authPassword = document.getElementById("authPassword");
+    const togglePassBtn = document.getElementById("togglePassBtn");
+    const loginBtn = document.getElementById("loginBtn");
+    const registerBtn = document.getElementById("registerBtn");
+    const authMsg = document.getElementById("authMsg");
+    const logoutBtn = document.getElementById("logoutBtn");
+
+    const displayNameTitle = document.getElementById("displayNameTitle");
+    const userInfo = document.getElementById("userInfo");
+    const roleBadge = document.getElementById("roleBadge");
+    const profileNameInput = document.getElementById("profileNameInput");
+    const saveProfileNameBtn = document.getElementById("saveProfileNameBtn");
+
+    const daysBar = document.getElementById("daysBar");
+    const activeDayLabel = document.getElementById("activeDayLabel");
+    const todayBtn = document.getElementById("todayBtn");
+    const adminAddBox = document.getElementById("adminAddBox");
+
+    const testSoundBtn = document.getElementById("testSoundBtn");
+    const toggleAlarmBtn = document.getElementById("toggleAlarmBtn");
+    const soundStatus = document.getElementById("soundStatus");
+    const snoozeBox = document.getElementById("snoozeBox");
+    const snoozeText = document.getElementById("snoozeText");
+    const snooze5Btn = document.getElementById("snooze5Btn");
+    const dismissAlarmBtn = document.getElementById("dismissAlarmBtn");
+
+    const languageSelect = document.getElementById("languageSelect");
+    const languageTime = document.getElementById("languageTime");
+    const addLanguageTaskBtn = document.getElementById("addLanguageTaskBtn");
+    const languageChips = document.getElementById("languageChips");
+
+    const sharedInput = document.getElementById("sharedInput");
+    const sharedNote = document.getElementById("sharedNote");
+    const sharedTime = document.getElementById("sharedTime");
+    const addSharedBtn = document.getElementById("addSharedBtn");
+    const sharedList = document.getElementById("sharedList");
+
+    const personalInput = document.getElementById("personalInput");
+    const personalNote = document.getElementById("personalNote");
+    const personalTime = document.getElementById("personalTime");
+    const addPersonalBtn = document.getElementById("addPersonalBtn");
+    const personalList = document.getElementById("personalList");
+
+    const sharedPctEl = document.getElementById("sharedPct");
+    const personalPctEl = document.getElementById("personalPct");
+    const totalPctEl = document.getElementById("totalPct");
+
+    function getTodayDayKey() {
+      const jsDay = new Date().getDay();
+      return (DAYS.find((d) => d.jsDay === jsDay) || DAYS[0]).key;
+    }
+
+    let currentUser = null;
+    let isAdmin = false;
+    let selectedDay = getTodayDayKey();
+    let userName = "";
+    let sharedByDay = {};
+    let personalByDay = {};
+    let unsubShared = null;
+    let unsubUser = null;
+    let alarmEnabled = true;
+    let audioCtx = null;
+    let activeAlarmTask = null;
+    const triggeredKeys = new Set();
+
+    function getCurrentTasks(type) {
+      const map = type === "shared" ? sharedByDay : personalByDay;
+      if (!Array.isArray(map[selectedDay])) map[selectedDay] = [];
+      return map[selectedDay];
+    }
+
+    function renderDaysBar() {
+      daysBar.innerHTML = "";
+      DAYS.forEach((d) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "day-btn" + (d.key === selectedDay ? " active" : "");
+        btn.textContent = d.label;
+        btn.addEventListener("click", () => {
+          selectedDay = d.key;
+          const found = DAYS.find((x) => x.key === selectedDay);
+          activeDayLabel.textContent = `Kun: ${found ? found.label : d.label}`;
+          renderDaysBar();
+          renderAll();
+        });
+        daysBar.appendChild(btn);
+      });
+      const found = DAYS.find((x) => x.key === selectedDay);
+      activeDayLabel.textContent = `Kun: ${found ? found.label : selectedDay}`;
+    }
+
+    todayBtn.addEventListener("click", () => {
+      selectedDay = getTodayDayKey();
+      renderDaysBar();
+      renderAll();
+    });
+
+    function getAudioContext() {
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContextClass) return null;
+      if (!audioCtx) audioCtx = new AudioContextClass();
+      if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
+      return audioCtx;
+    }
+
+    function playChime() {
+      if (!alarmEnabled) return;
+      const ctx = getAudioContext();
+      if (!ctx) return;
+      const notes = [659.25, 880, 1046.5];
+      const now = ctx.currentTime;
+      notes.forEach((freq, i) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(freq, now + i * 0.22);
+        gain.gain.setValueAtTime(0.001, now + i * 0.22);
+        gain.gain.exponentialRampToValueAtTime(0.2, now + i * 0.22 + 0.04);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.22 + 0.35);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now + i * 0.22);
+        osc.stop(now + i * 0.22 + 0.38);
+      });
+    }
+
+    function speakReminder(title, timeStr) {
+      if (!alarmEnabled) return;
+      playChime();
+      if ("speechSynthesis" in window) {
+        try {
+          window.speechSynthesis.cancel();
+          const utter = new SpeechSynthesisUtterance(`Eslatma: ${timeStr} — ${title}`);
+          utter.lang = "uz-UZ";
+          window.speechSynthesis.speak(utter);
+        } catch {}
+      }
+    }
+
+    function showAlarmPrompt(taskObj) {
+      activeAlarmTask = taskObj;
+      snoozeText.textContent = `⏰ Eslatma (${taskObj.time}): ${taskObj.title}`;
+      snoozeBox.classList.remove("hidden");
+      speakReminder(taskObj.title, taskObj.time);
+    }
+
+    function addMinutesToHHMM(hhmm, mins) {
+      const [h, m] = hhmm.split(":").map(Number);
+      if (Number.isNaN(h) || Number.isNaN(m)) return hhmm;
+      const total = (h * 60 + m + mins) % (24 * 60);
+      const nh = String(Math.floor(total / 60)).padStart(2, "0");
+      const nm = String(total % 60).padStart(2, "0");
+      return `${nh}:${nm}`;
+    }
+
+    snooze5Btn.addEventListener("click", async () => {
+      if (!activeAlarmTask) return;
+      const newTime = addMinutesToHHMM(activeAlarmTask.time || "00:00", 5);
+      const list = activeAlarmTask.type === "shared"
+        ? (sharedByDay[activeAlarmTask.dayKey] || [])
+        : (personalByDay[activeAlarmTask.dayKey] || []);
+      const target = list.find((t) => t.id === activeAlarmTask.id);
+      if (target) {
+        target.time = newTime;
+        if (activeAlarmTask.type === "shared") await saveShared();
+        else await savePersonal();
+      }
+      snoozeBox.classList.add("hidden");
+      activeAlarmTask = null;
+    });
+
+    dismissAlarmBtn.addEventListener("click", () => {
+      snoozeBox.classList.add("hidden");
+      activeAlarmTask = null;
+    });
+
+    function checkDueReminders() {
+      if (!currentUser || !alarmEnabled) return;
+      const now = new Date();
+      const hh = String(now.getHours()).padStart(2, "0");
+      const mm = String(now.getMinutes()).padStart(2, "0");
+      const currentHHMM = `${hh}:${mm}`;
+      const dayStamp = now.toISOString().slice(0, 10);
+
+      DAYS.forEach((d) => {
+        (sharedByDay[d.key] || []).forEach((t) => {
+          if (t.time === currentHHMM) {
+            const key = `s_${dayStamp}_${d.key}_${currentHHMM}_${t.id}`;
+            if (!triggeredKeys.has(key)) {
+              triggeredKeys.add(key);
+              showAlarmPrompt({ ...t, type: "shared", dayKey: d.key });
+            }
+          }
+        });
+        (personalByDay[d.key] || []).forEach((t) => {
+          if (t.time === currentHHMM) {
+            const key = `p_${dayStamp}_${d.key}_${currentHHMM}_${t.id}`;
+            if (!triggeredKeys.has(key)) {
+              triggeredKeys.add(key);
+              showAlarmPrompt({ ...t, type: "personal", dayKey: d.key });
+            }
+          }
+        });
+      });
+    }
+
+    setInterval(checkDueReminders, 15000);
+
+    testSoundBtn.addEventListener("click", () => {
+      showAlarmPrompt({ id: "test", title: "Ovozli eslatma sinovi", time: "sinov", type: "personal", dayKey: selectedDay });
+    });
+
+    toggleAlarmBtn.addEventListener("click", () => {
+      alarmEnabled = !alarmEnabled;
+      toggleAlarmBtn.textContent = alarmEnabled ? "Ovoz: Yoqilgan" : "Ovoz: O'chirilgan";
+      soundStatus.textContent = alarmEnabled ? "(Ovoz faol)" : "(Ovoz o'chirilgan)";
+      if (alarmEnabled) getAudioContext();
+    });
+
+    function initLanguages() {
+      languageSelect.innerHTML = "";
+      languageChips.innerHTML = "";
+      LANGUAGES.forEach((lang, idx) => {
+        const opt = document.createElement("option");
+        opt.value = lang;
+        opt.textContent = idx === 0 ? lang : `${idx}. ${lang}`;
+        languageSelect.appendChild(opt);
+
+        const chip = document.createElement("span");
+        chip.className = "lang-chip";
+        chip.textContent = idx === 0 ? lang : `${idx}. ${lang}`;
+        languageChips.appendChild(chip);
+      });
+    }
+
+    initLanguages();
+
+    togglePassBtn.addEventListener("click", () => {
+      const isHidden = authPassword.type === "password";
+      authPassword.type = isHidden ? "text" : "password";
+      togglePassBtn.textContent = isHidden ? "🙈" : "👁️";
+    });
+
+    loginBtn.addEventListener("click", async () => {
+      authMsg.textContent = "";
+      getAudioContext();
+      try {
+        await signInWithEmailAndPassword(auth, authEmail.value.trim(), authPassword.value);
+      } catch (err) {
+        authMsg.textContent = "Kirishda xato: " + err.message;
+      }
+    });
+
+    registerBtn.addEventListener("click", async () => {
+      authMsg.textContent = "";
+      getAudioContext();
+      try {
+        const cred = await createUserWithEmailAndPassword(auth, authEmail.value.trim(), authPassword.value);
+        const enteredName = authName.value.trim();
+        if (enteredName && cred.user) {
+          await setDoc(doc(db, "users", cred.user.uid), { name: enteredName, days: {} }, { merge: true });
+        }
+      } catch (err) {
+        authMsg.textContent = "Ro'yxatdan o'tishda xato: " + err.message;
+      }
+    });
+
+    logoutBtn.addEventListener("click", () => signOut(auth));
+
+    function updateHeaderName() {
+      const cleanName = (userName || "").trim();
+      displayNameTitle.textContent = cleanName ? `${cleanName} — Kun tartibi` : "Kun tartibi jurnali";
+      profileNameInput.value = cleanName;
+    }
+
+    saveProfileNameBtn.addEventListener("click", async () => {
+      if (!currentUser) return;
+      userName = profileNameInput.value.trim();
+      await setDoc(doc(db, "users", currentUser.uid), { name: userName }, { merge: true });
+      updateHeaderName();
+    });
+
+    function calcPercent(tasks) {
+      if (!tasks.length) return 0;
+      const sum = tasks.reduce((acc, t) => acc + (GRADE_SCORES[t.grade] ?? 0), 0);
+      return Math.round((sum / tasks.length) * 100);
+    }
+
+    function updateStats() {
+      const sTasks = getCurrentTasks("shared");
+      const pTasks = getCurrentTasks("personal");
+      sharedPctEl.textContent = `${calcPercent(sTasks)}%`;
+      personalPctEl.textContent = `${calcPercent(pTasks)}%`;
+      totalPctEl.textContent = `${calcPercent([...sTasks, ...pTasks])}%`;
+    }
+
+    async function saveShared() {
+      await setDoc(doc(db, "journal", "shared"), { days: sharedByDay }, { merge: true });
+    }
+
+    async function savePersonal() {
+      if (!currentUser) return;
+      await setDoc(doc(db, "users", currentUser.uid), { name: userName, days: personalByDay }, { merge: true });
+    }
+
+    function renderList(listEl, type) {
+      const tasks = getCurrentTasks(type);
+      listEl.innerHTML = "";
+      const canEdit = type === "personal" || isAdmin;
+
+      tasks.forEach((task, idx) => {
+        const li = document.createElement("li");
+        li.className = "task-item";
+
+        const left = document.createElement("div");
+        left.className = "task-left";
+
+        const num = document.createElement("span");
+        num.className = "task-num";
+        num.textContent = `${idx + 1}.`;
+
+        const textWrap = document.createElement("div");
+        const titleSpan = document.createElement("span");
+        titleSpan.textContent = task.title;
+        textWrap.appendChild(titleSpan);
+
+        if (task.time) {
+          const pill = document.createElement("span");
+          pill.className = "time-pill";
+          pill.textContent = `⏰ ${task.time}`;
+          textWrap.appendChild(pill);
+        }
+
+        if (task.note) {
+          const noteSpan = document.createElement("span");
+          noteSpan.className = "task-note";
+          noteSpan.textContent = task.note;
+          textWrap.appendChild(noteSpan);
+        }
+
+        left.append(num, textWrap);
+
+        const right = document.createElement("div");
+        right.className = "row";
+
+        if (canEdit) {
+          const upBtn = document.createElement("button");
+          upBtn.type = "button";
+          upBtn.className = "secondary mini";
+          upBtn.textContent = "↑";
+          upBtn.disabled = idx === 0;
+          upBtn.addEventListener("click", async () => {
+            if (idx === 0) return;
+            [tasks[idx - 1], tasks[idx]] = [tasks[idx], tasks[idx - 1]];
+            if (type === "shared") await saveShared();
+            else await savePersonal();
+          });
+
+          const downBtn = document.createElement("button");
+          downBtn.type = "button";
+          downBtn.className = "secondary mini";
+          downBtn.textContent = "↓";
+          downBtn.disabled = idx === tasks.length - 1;
+          downBtn.addEventListener("click", async () => {
+            if (idx === tasks.length - 1) return;
+            [tasks[idx], tasks[idx + 1]] = [tasks[idx + 1], tasks[idx]];
+            if (type === "shared") await saveShared();
+            else await savePersonal();
+          });
+
+          const editBtn = document.createElement("button");
+          editBtn.type = "button";
+          editBtn.className = "secondary mini";
+          editBtn.textContent = "✎";
+          editBtn.title = "Tahrirlash";
+          editBtn.addEventListener("click", async () => {
+            const nextTitle = prompt("Vazifa nomi:", task.title);
+            if (nextTitle === null) return;
+            const trimmedTitle = nextTitle.trim();
+            if (!trimmedTitle) return;
+            const nextNote = prompt("Izoh (ixtiyoriy):", task.note || "");
+            task.title = trimmedTitle;
+            task.note = nextNote === null ? (task.note || "") : nextNote.trim();
+            if (type === "shared") await saveShared();
+            else await savePersonal();
+          });
+
+          right.append(upBtn, downBtn, editBtn);
+        }
+
+        const timeInp = document.createElement("input");
+        timeInp.type = "time";
+        timeInp.value = task.time || "";
+        timeInp.disabled = !canEdit;
+        timeInp.addEventListener("change", async () => {
+          task.time = timeInp.value;
+          if (type === "shared") await saveShared();
+          else await savePersonal();
+        });
+
+        const sel = document.createElement("select");
+        sel.className = "grade-select";
+        GRADES.forEach((g) => {
+          const opt = document.createElement("option");
+          opt.value = g;
+          opt.textContent = g;
+          if (task.grade === g) opt.selected = true;
+          sel.appendChild(opt);
+        });
+        sel.disabled = !canEdit;
+        sel.addEventListener("change", async () => {
+          task.grade = sel.value;
+          if (type === "shared") await saveShared();
+          else await savePersonal();
+        });
+
+        right.append(timeInp, sel);
+
+        if (canEdit) {
+          const delBtn = document.createElement("button");
+          delBtn.type = "button";
+          delBtn.className = "danger mini";
+          delBtn.textContent = "×";
+          delBtn.addEventListener("click", async () => {
+            tasks.splice(idx, 1);
+            if (type === "shared") await saveShared();
+            else await savePersonal();
+          });
+          right.appendChild(delBtn);
+        }
+
+        li.append(left, right);
+        listEl.appendChild(li);
+      });
+    }
+
+    function renderAll() {
+      renderList(sharedList, "shared");
+      renderList(personalList, "personal");
+      updateStats();
+    }
+
+    addLanguageTaskBtn.addEventListener("click", async () => {
+      if (!currentUser) return;
+      getAudioContext();
+      const lang = languageSelect.value;
+      if (!lang) return;
+      const list = getCurrentTasks("personal");
+      list.push({
+        id: Date.now().toString(),
+        title: `${lang} — mashg'ulot`,
+        note: "",
+        time: languageTime.value || "",
+        grade: "-"
+      });
+      languageTime.value = "";
+      await savePersonal();
+    });
+
+    addSharedBtn.addEventListener("click", async () => {
+      if (!isAdmin) return;
+      getAudioContext();
+      const title = sharedInput.value.trim();
+      if (!title) return;
+      const list = getCurrentTasks("shared");
+      list.push({
+        id: Date.now().toString(),
+        title,
+        note: sharedNote.value.trim(),
+        time: sharedTime.value || "",
+        grade: "-"
+      });
+      sharedInput.value = "";
+      sharedNote.value = "";
+      sharedTime.value = "";
+      await saveShared();
+    });
+
+    addPersonalBtn.addEventListener("click", async () => {
+      if (!currentUser) return;
+      getAudioContext();
+      const title = personalInput.value.trim();
+      if (!title) return;
+      const list = getCurrentTasks("personal");
+      list.push({
+        id: Date.now().toString(),
+        title,
+        note: personalNote.value.trim(),
+        time: personalTime.value || "",
+        grade: "-"
+      });
+      personalInput.value = "";
+      personalNote.value = "";
+      personalTime.value = "";
+      await savePersonal();
+    });
+
+    onAuthStateChanged(auth, (user) => {
+      if (unsubShared) { unsubShared(); unsubShared = null; }
+      if (unsubUser) { unsubUser(); unsubUser = null; }
+
+      currentUser = user;
+      if (!user) {
+        authSection.classList.remove("hidden");
+        appSection.classList.add("hidden");
+        return;
+      }
+
+      authSection.classList.add("hidden");
+      appSection.classList.remove("hidden");
+
+      isAdmin = Boolean(ADMIN_UID && user.uid === ADMIN_UID);
+      roleBadge.classList.toggle("hidden", !isAdmin);
+      adminAddBox.classList.toggle("hidden", !isAdmin);
+      userInfo.textContent = `${user.email} · UID: ${user.uid}`;
+
+      renderDaysBar();
+
+      unsubShared = onSnapshot(doc(db, "journal", "shared"), (snap) => {
+        const data = snap.exists() ? snap.data() : {};
+        sharedByDay = data && typeof data.days === "object" && data.days ? { ...data.days } : {};
+        if (Array.isArray(data.tasks) && !sharedByDay[selectedDay]) {
+          sharedByDay[selectedDay] = data.tasks;
+        }
+        renderAll();
+        checkDueReminders();
+      });
+
+      unsubUser = onSnapshot(doc(db, "users", user.uid), (snap) => {
+        const data = snap.exists() ? snap.data() : {};
+        userName = typeof data.name === "string" ? data.name : "";
+        personalByDay = data && typeof data.days === "object" && data.days ? { ...data.days } : {};
+        if (Array.isArray(data.tasks) && !personalByDay[selectedDay]) {
+          personalByDay[selectedDay] = data.tasks;
+        }
+        updateHeaderName();
+        renderAll();
+        checkDueReminders();
+      });
+    });
+  </script>
+</body>
+</html>
